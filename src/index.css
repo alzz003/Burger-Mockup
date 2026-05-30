@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer base {
+  :root {
+    --background: 262 45% 6%;
+    --foreground: 38 42% 94%;
+    --card: 263 38% 9%;
+    --card-foreground: 38 42% 94%;
+    --popover: 263 38% 9%;
+    --popover-foreground: 38 42% 94%;
+    --primary: 274 93% 67%;
+    --primary-foreground: 260 48% 8%;
+    --secondary: 36 96% 56%;
+    --secondary-foreground: 260 48% 8%;
+    --muted: 264 28% 15%;
+    --muted-foreground: 266 14% 72%;
+    --accent: 323 78% 58%;
+    --accent-foreground: 38 42% 96%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 42 40% 96%;
+    --border: 268 24% 23%;
+    --input: 268 24% 23%;
+    --ring: 274 93% 67%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+    letter-spacing: 0;
+    background:
+      linear-gradient(90deg, hsl(var(--border) / 0.08) 1px, transparent 1px),
+      linear-gradient(hsl(var(--border) / 0.06) 1px, transparent 1px),
+      linear-gradient(120deg, hsl(262 46% 6%), hsl(274 38% 9%) 46%, hsl(314 36% 8%));
+    background-size: 64px 64px, 64px 64px, auto;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .surface-glass {
+    @apply border border-border/80 bg-card/75 shadow-premium backdrop-blur-xl;
+  }
+
+  .image-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 34%,
+      hsl(38 42% 96% / 0.18) 46%,
+      transparent 58%,
+      transparent 100%
+    );
+    transform: translateX(-120%);
+  }
+
+  .image-sheen:hover::after {
+    animation: shine-line 1.3s ease-out;
+  }
+
+  .gradient-border-component {
+    position: relative;
+    transform: translateZ(0);
+  }
+
+  .gradient-border-auto {
+    animation: gradient-rotate var(--animation-duration, 5s) linear infinite;
+  }
+
+  .gradient-border-hover {
+    animation: none;
+  }
+
+  .gradient-border-hover:hover {
+    animation: gradient-rotate var(--animation-duration, 5s) linear infinite;
+  }
+
+  .gradient-border-stop-hover {
+    animation: gradient-rotate var(--animation-duration, 5s) linear infinite;
+  }
+
+  .gradient-border-stop-hover:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes gradient-rotate {
+  from {
+    --gradient-angle: 0deg;
+  }
+  to {
+    --gradient-angle: 360deg;
+  }
+}
