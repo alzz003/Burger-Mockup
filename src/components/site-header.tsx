@@ -10,7 +10,7 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ cartCount, onCartOpen }: SiteHeaderProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="container flex h-20 items-center justify-between gap-4">
         <a href="#" className="flex items-center gap-3">
           <span className="grid size-11 place-items-center rounded-lg border border-primary/50 bg-primary text-primary-foreground font-display shadow-glow">

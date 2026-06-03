@@ -62,7 +62,7 @@
   }
 
   .surface-glass {
-    @apply border border-border/80 bg-card/75 shadow-premium backdrop-blur-xl;
+    @apply border border-border/80 bg-card/80 shadow-premium backdrop-blur-md;
   }
 
   .image-sheen::after {
@@ -108,6 +108,15 @@
   .gradient-border-stop-hover:hover {
     animation-play-state: paused;
   }
+
+  .gradient-dots-field {
+    animation: gradient-dots-drift var(--gradient-dots-duration, 30s) linear infinite;
+    backface-visibility: hidden;
+    mix-blend-mode: screen;
+    opacity: 0.72;
+    transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1.08);
+    will-change: transform;
+  }
 }
 
 @keyframes gradient-rotate {
@@ -116,5 +125,27 @@
   }
   to {
     --gradient-angle: 360deg;
+  }
+}
+
+@keyframes gradient-dots-drift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1.08);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) rotate(8deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-dots-field {
+    animation: none;
+  }
+
+  .image-sheen:hover::after {
+    animation: none;
   }
 }

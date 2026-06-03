@@ -68,7 +68,13 @@ export function HeroSection({
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 420, damping: 28 }}
                 >
-                  <img src={product.image} alt="" className="size-12 rounded-md object-cover" loading="lazy" />
+                  <img
+                    src={product.image}
+                    alt=""
+                    className="size-12 rounded-md object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-bold">{product.name}</span>
                     <span className="block text-xs text-muted-foreground">{formatMoney(product.price)}</span>
@@ -118,18 +124,19 @@ function HeroOrderCard({ product, onAdd }: { product: Product; onAdd: () => void
               src={product.image}
               alt={product.name}
               className="h-[360px] w-full object-cover transition-transform duration-700 hover:scale-105 md:h-[520px]"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/15 to-transparent" />
             <div className="absolute left-4 top-4 flex flex-wrap gap-2">
               <Badge variant="premium">{product.badge}</Badge>
-              <Badge variant="outline" className="bg-background/65 backdrop-blur">
+              <Badge variant="outline" className="bg-background/75 backdrop-blur-sm">
                 Smash real
               </Badge>
             </div>
           </div>
 
           <div className="-mt-20 px-4 pb-4">
-            <Card className="relative rounded-lg border-border/80 bg-background/80 backdrop-blur-xl">
+            <Card className="relative rounded-lg border-border/80 bg-background/85 backdrop-blur-md">
               <CardHeader>
                 <div className="flex items-start justify-between gap-4">
                   <div>

@@ -4,10 +4,10 @@ export function PageBackground() {
   return (
     <>
       <GradientDots
-        className="fixed pointer-events-none opacity-50"
+        className="fixed pointer-events-none opacity-40"
         dotSize={5}
         spacing={13}
-        duration={24}
+        duration={42}
         colorCycleDuration={10}
         backgroundColor="hsl(262 45% 6%)"
       />

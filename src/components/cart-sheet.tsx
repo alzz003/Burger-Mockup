@@ -69,7 +69,7 @@ export function CartSheet({
               onDeliveryTypeChange={onDeliveryTypeChange}
             />
 
-            <SheetFooter className="sticky bottom-0 -mx-6 border-t border-border bg-background/90 p-6 backdrop-blur-xl">
+            <SheetFooter className="sticky bottom-0 -mx-6 border-t border-border bg-background/95 p-6 backdrop-blur-md">
               <div className="w-full">
                 <div className="mb-4 flex items-center justify-between gap-4">
                   <div>
@@ -139,7 +139,12 @@ function CartItems({
       {items.map((item) => (
         <Card key={item.id} className="rounded-lg bg-card/75">
           <CardContent className="grid grid-cols-[72px_1fr] gap-3 p-3">
-            <img src={item.image} alt={item.name} className="size-[72px] rounded-md object-cover" />
+            <img
+              src={item.image}
+              alt={item.name}
+              className="size-[72px] rounded-md object-cover"
+              decoding="async"
+            />
             <div className="min-w-0">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">

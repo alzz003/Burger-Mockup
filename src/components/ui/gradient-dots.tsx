@@ -16,60 +16,53 @@ export function GradientDots({
   colorCycleDuration = 6,
   backgroundColor = "hsl(var(--background))",
   className,
+  style,
   ...props
 }: GradientDotsProps) {
   const hexSpacing = spacing * 1.732;
+  const driftDuration = Math.max(duration, colorCycleDuration * 3);
+  const dot = `radial-gradient(circle at 50% 50%, hsl(var(--primary) / 0.22) 1.25px, transparent 1.65px)`;
+  const dotMask = `radial-gradient(circle at 50% 50%, #000 1.4px, transparent ${dotSize}px)`;
 
   return (
     <motion.div
-      className={`absolute inset-0 ${className ?? ""}`}
+      className={`absolute inset-0 overflow-hidden ${className ?? ""}`}
       style={{
+        ...style,
         backgroundColor,
-        backgroundBlendMode: "normal, normal, screen, screen, screen, screen",
-        backgroundImage: `
-          radial-gradient(circle at 50% 50%, transparent 1.5px, ${backgroundColor} 0 ${dotSize}px, transparent ${dotSize}px),
-          radial-gradient(circle at 50% 50%, transparent 1.5px, ${backgroundColor} 0 ${dotSize}px, transparent ${dotSize}px),
-          radial-gradient(circle at 50% 50%, #f00, transparent 60%),
-          radial-gradient(circle at 50% 50%, #ff0, transparent 60%),
-          radial-gradient(circle at 50% 50%, #0f0, transparent 60%),
-          radial-gradient(ellipse at 50% 50%, #00f, transparent 60%)
-        `,
-        backgroundSize: `
-          ${spacing}px ${hexSpacing}px,
-          ${spacing}px ${hexSpacing}px,
-          200% 200%,
-          200% 200%,
-          200% 200%,
-          200% ${hexSpacing}px
-        `,
-        backgroundPosition: `
-          0px 0px, ${spacing / 2}px ${hexSpacing / 2}px,
-          0% 0%,
-          0% 0%,
-          0% 0%,
-          0% 0px
-        `,
-      }}
-      animate={{
-        backgroundPosition: [
-          `0px 0px, ${spacing / 2}px ${hexSpacing / 2}px, 800% 400%, 1000% -400%, -1200% -600%, 400% ${hexSpacing}px`,
-          `0px 0px, ${spacing / 2}px ${hexSpacing / 2}px, 0% 0%, 0% 0%, 0% 0%, 0% 0%`,
-        ],
-        filter: ["hue-rotate(0deg)", "hue-rotate(360deg)"],
-      }}
-      transition={{
-        backgroundPosition: {
-          duration,
-          ease: "linear",
-          repeat: Number.POSITIVE_INFINITY,
-        },
-        filter: {
-          duration: colorCycleDuration,
-          ease: "linear",
-          repeat: Number.POSITIVE_INFINITY,
-        },
-      }}
+        "--gradient-dots-duration": `${driftDuration}s`,
+      } as React.CSSProperties}
       {...props}
-    />
+    >
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundColor,
+          backgroundBlendMode: "screen, screen",
+          backgroundImage: `${dot}, ${dot}`,
+          backgroundSize: `${spacing}px ${hexSpacing}px, ${spacing}px ${hexSpacing}px`,
+          backgroundPosition: `0 0, ${spacing / 2}px ${hexSpacing / 2}px`,
+        }}
+      />
+      <div
+        className="gradient-dots-field absolute -inset-24"
+        style={{
+          backgroundImage: `
+            conic-gradient(from 180deg at 50% 50%,
+              hsl(var(--primary) / 0.68),
+              hsl(var(--accent) / 0.42),
+              hsl(var(--secondary) / 0.28),
+              hsl(var(--primary) / 0.68)
+            )
+          `,
+          maskImage: `${dotMask}, ${dotMask}`,
+          maskPosition: `0 0, ${spacing / 2}px ${hexSpacing / 2}px`,
+          maskSize: `${spacing}px ${hexSpacing}px, ${spacing}px ${hexSpacing}px`,
+          WebkitMaskImage: `${dotMask}, ${dotMask}`,
+          WebkitMaskPosition: `0 0, ${spacing / 2}px ${hexSpacing / 2}px`,
+          WebkitMaskSize: `${spacing}px ${hexSpacing}px, ${spacing}px ${hexSpacing}px`,
+        }}
+      />
+    </motion.div>
   );
 }

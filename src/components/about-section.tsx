@@ -70,9 +70,10 @@ export function AboutSection({ combo, onAddCombo }: AboutSectionProps) {
                 src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1400&q=86"
                 alt="Mesa con hamburguesas y papas"
                 className="absolute inset-0 h-full w-full object-cover"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-br from-background/10 via-background/20 to-background/90" />
-              <div className="absolute bottom-5 left-5 right-5 rounded-lg border border-border bg-background/75 p-4 shadow-premium backdrop-blur-xl">
+              <div className="absolute bottom-5 left-5 right-5 rounded-lg border border-border bg-background/85 p-4 shadow-premium backdrop-blur-md">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="text-sm text-muted-foreground">Para pedir sin pensar tanto</p>

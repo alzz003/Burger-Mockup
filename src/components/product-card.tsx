@@ -50,6 +50,7 @@ export function ProductCard({ delay, product, onAdd }: ProductCardProps) {
               alt={product.name}
               className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-110"
               loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
             <div className="absolute left-3 top-3 flex gap-2">
