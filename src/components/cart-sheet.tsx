@@ -44,9 +44,10 @@ export function CartSheet({
   onSubmit,
 }: CartSheetProps) {
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
+    <Sheet modal={false} open={open} onOpenChange={onOpenChange}>
       <SheetContent
         className="top-20 flex h-[calc(100vh-5rem)] flex-col overflow-hidden border-border bg-background/95 p-0 sm:max-w-xl"
+        showOverlay={false}
         side="right"
       >
         <SheetHeader className="p-6 pb-4">
